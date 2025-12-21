@@ -71,7 +71,7 @@ const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <div>© 2025 BioAI Platform. All rights reserved.</div>
           <div className="flex gap-8">
-            <a href="#" className="hover:text-cyan-400 transition-colors">Privacy Policy</a>
+            <a href="PrivacyPolicy" className="hover:text-cyan-400 transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-cyan-400 transition-colors">Terms of Service</a>
             <a href="#" className="hover:text-cyan-400 transition-colors">Cookie Settings</a>
           </div>
