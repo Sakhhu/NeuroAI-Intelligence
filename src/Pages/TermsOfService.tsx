@@ -1,20 +1,20 @@
 import React from 'react';
 import { 
-  Shield, 
-  Lock, 
-  Eye, 
-  FileText, 
-  Server, 
-  Globe, 
-  CheckCircle2,
-  Download,
-  Mail
+  Scale, 
+  FileWarning, 
+  AlertTriangle, 
+  CheckSquare, 
+  Ban, 
+  CreditCard, 
+  HelpCircle,
+  Gavel,
+  ScrollText
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Footer from '../Components/Footer';
 import Navbar from '../Components/Navbar';
 
-// --- Animation Variants ---
+// --- Shared Animation Variants ---
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
@@ -32,16 +32,16 @@ const staggerContainer = {
 const Background = () => (
   <div className="fixed inset-0 z-0 pointer-events-none bg-[#02040a] overflow-hidden">
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,#02040a_120%)]" />
-    <div className="absolute top-[-20%] left-[20%] w-[50vw] h-[50vw] bg-emerald-900/10 rounded-full blur-[120px]" />
-    <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-cyan-900/10 rounded-full blur-[120px]" />
+    <div className="absolute top-[-20%] right-[30%] w-[60vw] h-[60vw] bg-amber-900/5 rounded-full blur-[120px]" />
+    <div className="absolute bottom-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-indigo-900/10 rounded-full blur-[120px]" />
   </div>
 );
 
-const PrivacyPolicy = () => {
+const TermsOfService = () => {
   const lastUpdated = "December 14, 2024";
 
   return (
-    <div className="min-h-screen text-slate-300 font-sans selection:bg-emerald-500 selection:text-white overflow-x-hidden flex flex-col">
+    <div className="min-h-screen text-slate-300 font-sans selection:bg-amber-500 selection:text-white overflow-x-hidden flex flex-col">
       <Background />
       <div className="fixed top-0 left-0 right-0 z-50 w-full">
         <Navbar />
@@ -57,30 +57,26 @@ const PrivacyPolicy = () => {
             variants={staggerContainer}
             className="space-y-6"
           >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/20 border border-emerald-900/50 text-xs font-medium text-emerald-400 mx-auto">
-              <Shield className="w-3 h-3" />
-              Legal Documentation
+            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-900/20 border border-amber-900/50 text-xs font-medium text-amber-400 mx-auto">
+              <Scale className="w-3 h-3" />
+              Legal Agreements
             </motion.div>
             
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-              Privacy & <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500">Data Protection</span>
+              Terms of <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Service & Usage</span>
             </motion.h1>
 
-            <motion.div variants={fadeInUp} className="flex items-center justify-center gap-4 text-sm text-slate-500">
-              <span>Last Updated: {lastUpdated}</span>
-              <span className="w-1 h-1 rounded-full bg-slate-700" />
-              <button className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors">
-                <Download className="w-3 h-3" /> Download PDF
-              </button>
-            </motion.div>
+            <motion.p variants={fadeInUp} className="text-slate-400 max-w-2xl mx-auto">
+              Please read these terms carefully before using the BioAI platform. These terms govern your access to our genomic analysis tools and AI research capabilities.
+            </motion.p>
           </motion.div>
         </section>
 
         {/* --- Main Content --- */}
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[300px_1fr] gap-12 items-start">
           
-          {/* Sidebar / Table of Contents (Sticky) */}
+          {/* Sidebar / Navigation */}
           <motion.aside 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -88,29 +84,32 @@ const PrivacyPolicy = () => {
             className="hidden lg:block sticky top-32 p-6 rounded-xl border border-slate-800 bg-[#0a0f1c]/50 backdrop-blur-md"
           >
             <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-cyan-500" /> Contents
+              <ScrollText className="w-4 h-4 text-amber-500" /> Sections
             </h3>
             <nav className="space-y-1">
-              {['Introduction', 'Data Collection', 'Genomic Data', 'Data Usage', 'Security Measures', 'Your Rights'].map((item, i) => (
+              {[
+                'Acceptance of Terms',
+                'AI Disclaimer',
+                'User Responsibilities',
+                'Intellectual Property',
+                'Payment Terms',
+                'Termination'
+              ].map((item, i) => (
                 <a 
                   key={i} 
-                  href={`#${item.toLowerCase().replace(' ', '-')}`}
-                  className="block px-3 py-2 text-sm text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 rounded-lg transition-all"
+                  href={`#${item.toLowerCase().replace(/ /g, '-')}`}
+                  className="block px-3 py-2 text-sm text-slate-400 hover:text-amber-400 hover:bg-slate-800/50 rounded-lg transition-all"
                 >
                   {item}
                 </a>
               ))}
             </nav>
-            
-            <div className="mt-8 pt-6 border-t border-slate-800">
-              <div className="text-xs text-slate-500 mb-2">Need help?</div>
-              <a href="mailto:privacy@bioai.com" className="flex items-center gap-2 text-sm font-medium text-white hover:text-emerald-400 transition-colors">
-                <Mail className="w-4 h-4" /> privacy@bioai.com
-              </a>
+            <div className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500">
+              Version 2.4 • Effective {lastUpdated}
             </div>
           </motion.aside>
 
-          {/* Policy Text Content */}
+          {/* Terms Content */}
           <motion.div 
             initial="hidden"
             animate="visible"
@@ -118,98 +117,112 @@ const PrivacyPolicy = () => {
             className="space-y-12"
           >
             
-            {/* 1. Introduction */}
-            <PolicySection 
-              id="introduction" 
-              icon={<Globe className="w-6 h-6 text-cyan-400" />}
-              title="1. Introduction"
+            {/* 1. Acceptance */}
+            <TermSection 
+              id="acceptance-of-terms" 
+              icon={<CheckSquare className="w-6 h-6 text-emerald-400" />} 
+              title="1. Acceptance of Terms"
             >
               <p>
-                At BioAI, we are committed to advancing scientific discovery while maintaining the highest standards of data privacy and security. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our platform.
+                By creating an account or accessing BioAI ("the Platform"), you agree to be legally bound by these Terms of Service. If you are using the Platform on behalf of an organization (e.g., a university or pharmaceutical company), you represent that you have the authority to bind that organization to these terms.
               </p>
-              <p>
-                We adhere to strict compliance standards including <strong className="text-white">GDPR, HIPAA, and SOC 2 Type II</strong>. By accessing our services, you consent to the data practices described in this policy.
-              </p>
-            </PolicySection>
+            </TermSection>
 
-            {/* 2. Data Collection */}
-            <PolicySection 
-              id="data-collection" 
-              icon={<Eye className="w-6 h-6 text-purple-400" />}
-              title="2. Data We Collect"
+            {/* 2. AI & Medical Disclaimer (CRITICAL FOR BIO THEME) */}
+            <TermSection 
+              id="ai-disclaimer" 
+              icon={<AlertTriangle className="w-6 h-6 text-amber-500" />} 
+              title="2. AI & Medical Disclaimer"
             >
-              <div className="grid md:grid-cols-2 gap-4 mt-6">
-                <DataCard 
-                  title="Personal Information" 
-                  items={['Name and email address', 'Institutional affiliation', 'Billing information', 'Account credentials']}
-                />
-                <DataCard 
-                  title="Usage Data" 
-                  items={['IP address & device info', 'Browser type & version', 'Pages visited & duration', 'Time zone settings']}
-                />
+              <div className="bg-amber-950/20 border border-amber-900/50 rounded-xl p-6 mb-4">
+                 <h4 className="text-amber-400 font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <FileWarning className="w-4 h-4" /> Important Notice
+                 </h4>
+                 <p className="text-amber-100/80 text-sm leading-relaxed">
+                    BioAI is a research tool designed to assist in data analysis. <strong>It is not a medical device.</strong> The outputs generated by our AI models should not be used for direct clinical diagnosis, treatment decisions, or patient management without independent verification by qualified healthcare professionals.
+                 </p>
               </div>
-            </PolicySection>
-
-            {/* 3. Genomic Data (Specific to Theme) */}
-            <PolicySection 
-              id="genomic-data" 
-              icon={<Server className="w-6 h-6 text-emerald-400" />}
-              title="3. Genomic & Research Data"
-            >
-              <p className="mb-4">
-                Given the nature of our platform, we process sensitive biological data. We treat this data with the highest level of confidentiality:
+              <p>
+                You acknowledge that AI models can produce "hallucinations" or factually incorrect outputs. You agree to independently verify any AI-generated hypothesis before publishing research or making critical decisions based on such data.
               </p>
-              <ul className="space-y-3 bg-[#0a0f1c] border border-slate-800 rounded-xl p-6">
-                <li className="flex gap-3 text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                  <span><strong>Anonymization:</strong> All uploaded genomic datasets are automatically de-identified upon ingestion.</span>
-                </li>
-                <li className="flex gap-3 text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                  <span><strong>Isolation:</strong> Research data is stored in isolated containers, separate from user account metadata.</span>
-                </li>
-                <li className="flex gap-3 text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                  <span><strong>Ownership:</strong> You retain full intellectual property rights and ownership of any data you upload or analyze on our platform.</span>
-                </li>
+            </TermSection>
+
+            {/* 3. User Responsibilities */}
+            <TermSection 
+              id="user-responsibilities" 
+              icon={<Ban className="w-6 h-6 text-rose-400" />} 
+              title="3. Prohibited Activities"
+            >
+              <p className="mb-4">To maintain the integrity of our scientific infrastructure, you agree not to:</p>
+              <ul className="grid gap-3">
+                <ListItem text="Reverse engineer, decompile, or attempt to extract the source code or model weights of our AI." />
+                <ListItem text="Use the platform to develop a competing foundation model." />
+                <ListItem text="Upload unanonymized patient data (PHI) without a Business Associate Agreement (BAA) in place." />
+                <ListItem text="Perform automated scraping or load testing that degrades service performance." />
               </ul>
-            </PolicySection>
+            </TermSection>
 
-            {/* 4. Security */}
-            <PolicySection 
-              id="security-measures" 
-              icon={<Lock className="w-6 h-6 text-rose-400" />}
-              title="4. Security Measures"
+            {/* 4. IP Rights */}
+            <TermSection 
+              id="intellectual-property" 
+              icon={<Gavel className="w-6 h-6 text-blue-400" />} 
+              title="4. Intellectual Property"
+            >
+              <div className="grid md:grid-cols-2 gap-4">
+                 <div className="bg-[#0a0f1c] p-4 rounded-lg border border-slate-800">
+                    <div className="font-semibold text-white mb-2">Your Data</div>
+                    <p className="text-sm text-slate-500">You retain full ownership of all datasets, genomic sequences, and research inputs you upload. We claim no IP rights over your scientific discoveries.</p>
+                 </div>
+                 <div className="bg-[#0a0f1c] p-4 rounded-lg border border-slate-800">
+                    <div className="font-semibold text-white mb-2">Our Platform</div>
+                    <p className="text-sm text-slate-500">BioAI retains ownership of the underlying software, AI algorithms, interface designs, and usage analytics data.</p>
+                 </div>
+              </div>
+            </TermSection>
+
+            {/* 5. Payment */}
+            <TermSection 
+              id="payment-terms" 
+              icon={<CreditCard className="w-6 h-6 text-purple-400" />} 
+              title="5. Subscription & Payment"
             >
               <p>
-                We implement state-of-the-art security measures designed to protect your information:
+                Services are billed on a subscription basis (Monthly or Annually). Compute credits for heavy AI processing (e.g., Whole Genome Alignment) are billed separately based on usage. 
               </p>
-              <div className="mt-4 grid gap-3">
-                <div className="flex items-center gap-4 p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-                  <div className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.5)]"></div>
-                  <span className="text-sm">End-to-end encryption (AES-256) for data at rest and in transit.</span>
-                </div>
-                <div className="flex items-center gap-4 p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-                  <div className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.5)]"></div>
-                  <span className="text-sm">Multi-Factor Authentication (MFA) enforcement for all enterprise accounts.</span>
-                </div>
-                <div className="flex items-center gap-4 p-4 rounded-lg bg-slate-900/50 border border-slate-800">
-                  <div className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.5)]"></div>
-                  <span className="text-sm">Regular third-party penetration testing and vulnerability assessments.</span>
-                </div>
-              </div>
-            </PolicySection>
+              <p className="mt-2 text-sm text-slate-500">
+                Refunds are only issued for service downtime exceeding 99.9% SLA commitments, calculated on a pro-rata basis.
+              </p>
+            </TermSection>
 
-            {/* 5. Footer Note */}
-            <div className="pt-8 border-t border-slate-800 text-sm text-slate-500">
+             {/* 6. Termination */}
+             <TermSection 
+              id="termination" 
+              icon={<Ban className="w-6 h-6 text-slate-400" />} 
+              title="6. Termination"
+            >
               <p>
-                By using BioAI, you acknowledge that you have read and understood this Privacy Policy. 
-                We reserve the right to update this policy at any time. Significant changes will be communicated via email.
+                We reserve the right to suspend or terminate accounts that violate these terms, specifically regarding the upload of malicious bio-data or violation of API rate limits.
               </p>
-            </div>
+            </TermSection>
 
           </motion.div>
         </div>
+
+        {/* --- Contact Footer --- */}
+        <section className="max-w-7xl mx-auto px-6 mt-20">
+            <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 className="text-white font-semibold text-lg flex items-center gap-2">
+                        <HelpCircle className="w-5 h-5 text-cyan-400" />
+                        Questions about our Terms?
+                    </h3>
+                    <p className="text-slate-400 text-sm mt-1">Our legal team is available to clarify enterprise agreements.</p>
+                </div>
+                <button className="bg-white hover:bg-slate-200 text-slate-900 px-6 py-2 rounded-lg font-medium transition-colors">
+                    Contact Legal Team
+                </button>
+            </div>
+        </section>
 
       </main>
       <div className="relative z-10">
@@ -221,36 +234,29 @@ const PrivacyPolicy = () => {
 
 // --- Helper Components ---
 
-const PolicySection = ({ id, icon, title, children }: { id: string, icon: React.ReactNode, title: string, children: React.ReactNode }) => (
+const TermSection = ({ id, icon, title, children }: { id: string, icon: React.ReactNode, title: string, children: React.ReactNode }) => (
   <motion.section 
     id={id}
     variants={fadeInUp}
-    className="scroll-mt-32"
+    className="scroll-mt-32 border-b border-slate-800/50 pb-12 last:border-0"
   >
-    <div className="flex items-center gap-3 mb-4">
+    <div className="flex items-center gap-3 mb-6">
       <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
         {icon}
       </div>
-      <h2 className="text-2xl font-bold text-white">{title}</h2>
+      <h2 className="text-xl md:text-2xl font-bold text-white">{title}</h2>
     </div>
-    <div className="text-slate-400 leading-relaxed text-lg space-y-4">
+    <div className="text-slate-400 leading-relaxed space-y-4">
       {children}
     </div>
   </motion.section>
 );
 
-const DataCard = ({ title, items }: { title: string, items: string[] }) => (
-  <div className="bg-[#0a0f1c] border border-slate-800 p-5 rounded-xl hover:border-emerald-500/30 transition-colors">
-    <h3 className="text-white font-semibold mb-3">{title}</h3>
-    <ul className="space-y-2">
-      {items.map((item, idx) => (
-        <li key={idx} className="flex items-start gap-2 text-sm text-slate-500">
-          <div className="w-1 h-1 rounded-full bg-emerald-500 mt-2 shrink-0" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  </div>
+const ListItem = ({ text }: { text: string }) => (
+  <li className="flex gap-3 text-sm text-slate-400">
+    <div className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0 opacity-80" />
+    <span>{text}</span>
+  </li>
 );
 
-export default PrivacyPolicy;
+export default TermsOfService;
