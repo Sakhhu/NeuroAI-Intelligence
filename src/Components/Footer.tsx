@@ -1,17 +1,14 @@
 import React from 'react';
-import { Github, Twitter, Linkedin, Mail, ArrowRight } from 'lucide-react';
+import { Github, Twitter, Linkedin, ArrowRight, Dna } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
     <footer className="border-t border-slate-900 bg-[#02040a] text-slate-400 font-sans">
-      {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-        
-        {/* Brand Column */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded flex items-center justify-center text-white font-bold">
-              B
+          <div className="flex items-center gap-3">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-blue-600">
+              <Dna className="text-white w-6 h-6" />
             </div>
             <span className="text-xl font-bold text-white tracking-tight">BioAI</span>
           </div>
@@ -29,11 +26,11 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-semibold mb-6">Platform</h4>
           <ul className="space-y-3 text-sm">
-            <FooterLink href="/genomicanalysis">Genomic Analysis</FooterLink>
-            <FooterLink href="/researchintelligence">Research Intelligence</FooterLink>
-            <FooterLink href="/multimodalprocessing">Multi-modal Processing</FooterLink>
-            <FooterLink href="/securitycompliance">Security & Compliance</FooterLink>
-            <FooterLink href="/apidocumentation">API Documentation</FooterLink>
+            <FooterLink href="/genomic-analysis">Genomic Analysis</FooterLink>
+            <FooterLink href="/research-intelligence">Research Intelligence</FooterLink>
+            <FooterLink href="/multi-modal-processing">Multi-modal Processing</FooterLink>
+            <FooterLink href="/security-compliance">Security & Compliance</FooterLink>
+            <FooterLink href="/api-docs">API Documentation</FooterLink>
           </ul>
         </div>
 
@@ -41,11 +38,11 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-semibold mb-6">Company</h4>
           <ul className="space-y-3 text-sm">
-            <FooterLink href="AboutUs">About Us</FooterLink>
-            <FooterLink href="Careers">Careers</FooterLink>
-            <FooterLink href="Blog">Blog</FooterLink>
-            <FooterLink href="Partners">Partners</FooterLink>
-            <FooterLink href="Contact">Contact</FooterLink>
+            <FooterLink href="/about">About Us</FooterLink>
+            <FooterLink href="/careers">Careers</FooterLink>
+            <FooterLink href="/blog">Blog</FooterLink>
+            <FooterLink href="/partners">Partners</FooterLink>
+            <FooterLink href="/contact">Contact</FooterLink>
           </ul>
         </div>
 
@@ -71,9 +68,9 @@ const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <div>© 2025 BioAI Platform. All rights reserved.</div>
           <div className="flex gap-8">
-            <a href="PrivacyPolicy" className="hover:text-cyan-400 transition-colors">Privacy Policy</a>
-            <a href="TermsOfService" className="hover:text-cyan-400 transition-colors">Terms of Service</a>
-            <a href="CookieSettings" className="hover:text-cyan-400 transition-colors">Cookie Settings</a>
+            <a href="/privacy" className="hover:text-cyan-400 transition-colors">Privacy Policy</a>
+            <a href="/terms" className="hover:text-cyan-400 transition-colors">Terms of Service</a>
+            <a href="/cookies" className="hover:text-cyan-400 transition-colors">Cookie Settings</a>
           </div>
         </div>
       </div>
@@ -81,7 +78,7 @@ const Footer: React.FC = () => {
   );
 };
 
-// Helper ComponentsDon't rewrite 
+// Helper Components
 const FooterLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <li>
     <a href={href} className="hover:text-cyan-400 transition-colors flex items-center gap-2 group">

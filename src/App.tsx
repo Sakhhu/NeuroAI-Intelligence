@@ -21,6 +21,27 @@ import Features from './Pages/Features';
 import Research from './Pages/Research';
 import Platform from './Pages/Platform';
 import GetStarted from './Pages/GetStarted';
+import ScrollToTop from './Components/ScrollToTop';
+import Navbar from './Components/Navbar';
+
+const Layout = ({ children }: { children: React.ReactNode }) => {
+  const location = useLocation();
+  const showNavFooter = [
+    '/', '/contact', '/careers', '/blog', '/partners', 
+    '/genomic-analysis', '/research-intelligence',
+    '/multi-modal-processing', '/api-docs',
+    '/features', '/platform', '/research',
+    '/get-started'
+  ].includes(location.pathname);
+  
+  return (
+    <div className="flex flex-col min-h-screen">
+      {showNavFooter && <Navbar />} 
+      {children}
+      {showNavFooter && <Footer />}
+    </div>
+  );
+};
 
 const App: React.FC = () => {
   return (
@@ -48,6 +69,7 @@ const App: React.FC = () => {
         <Route path="/research" element={<Research />} />
         <Route path="/platform" element={<Platform />} />
         <Route path="/getstarted" element={<GetStarted />} />
+        <Route path="ScrollToTop" element={<ScrollToTop />} />
       </Routes>
     </BrowserRouter>
   );
