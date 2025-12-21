@@ -7,6 +7,7 @@ import Dashboard from './Pages/Dashboard';
 import Login from './Pages/Login';
 import Contact from './Pages/Contact';
 import Careers from './Pages/Careers';
+import PrivacyPolicy from './Pages/PrivacyPolicy';
 
 
 
@@ -22,6 +23,7 @@ const App: React.FC = () => {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/privacypolicy" element={<PrivacyPolicy />} />
       </Routes>
     </BrowserRouter>
   );
