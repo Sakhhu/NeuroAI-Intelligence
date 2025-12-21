@@ -15,11 +15,8 @@ import ResearchIntelligence from './Pages/ResearchIntelligence';
 import TermsOfService from './Pages/TermsOfService';
 import MultiModalProcessing from './Pages/MultiModalProcessing';
 import SecurityCompliance from './Pages/SecurityCompliance';
-<<<<<<< HEAD
 import ApiDocumentation from './Pages/ApiDocumentation';
-=======
 import CookieSettings from './Pages/CookiesSetting';
->>>>>>> 8d6cb392fd7a64ecced0437501d31e1669277916
 
 
 
@@ -44,11 +41,8 @@ const App: React.FC = () => {
         <Route path="/termsofservice" element={<TermsOfService />} />
         <Route path="/multimodalprocessing" element={<MultiModalProcessing />} />
         <Route path="/securitycompliance" element={<SecurityCompliance />} />
-<<<<<<< HEAD
         <Route path="/apidocumentation" element={<ApiDocumentation />} />
-=======
         <Route path="/cookiesettings" element={<CookieSettings />} />
->>>>>>> 8d6cb392fd7a64ecced0437501d31e1669277916
       </Routes>
     </BrowserRouter>
   );
