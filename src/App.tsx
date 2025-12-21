@@ -2,7 +2,6 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, BrowserRouter } from 'react-router-dom';
 import Home from './Pages/Home';
 import Footer from './Components/Footer';
-import AboutUS from './Pages/AboutUs';
 import Dashboard from './Pages/Dashboard';
 import Login from './Pages/Login';
 import Contact from './Pages/Contact';
@@ -18,6 +17,7 @@ import SecurityCompliance from './Pages/SecurityCompliance';
 import ApiDocumentation from './Pages/ApiDocumentation';
 import CookieSettings from './Pages/CookiesSetting';
 import Features from './Pages/Features';
+import About from './Pages/AboutUs';
 import Research from './Pages/Research';
 import Platform from './Pages/Platform';
 import GetStarted from './Pages/GetStarted';
@@ -51,7 +51,6 @@ const App: React.FC = () => {
         <Route path="*" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/footer" element={<Footer />} />
-        <Route path="/AboutUs" element={<AboutUS />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
@@ -70,6 +69,7 @@ const App: React.FC = () => {
         <Route path="/platform" element={<Platform />} />
         <Route path="/getstarted" element={<GetStarted />} />
         <Route path="ScrollToTop" element={<ScrollToTop />} />
+        <Route path="/about" element={<About />} />
       </Routes>
     </BrowserRouter>
   );

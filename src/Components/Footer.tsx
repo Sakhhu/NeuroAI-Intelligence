@@ -26,11 +26,11 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-semibold mb-6">Platform</h4>
           <ul className="space-y-3 text-sm">
-            <FooterLink href="/genomic-analysis">Genomic Analysis</FooterLink>
-            <FooterLink href="/research-intelligence">Research Intelligence</FooterLink>
-            <FooterLink href="/multi-modal-processing">Multi-modal Processing</FooterLink>
-            <FooterLink href="/security-compliance">Security & Compliance</FooterLink>
-            <FooterLink href="/api-docs">API Documentation</FooterLink>
+            <FooterLink href="/genomicanalysis">Genomic Analysis</FooterLink>
+            <FooterLink href="/researchintelligence">Research Intelligence</FooterLink>
+            <FooterLink href="/multimodalprocessing">Multi-modal Processing</FooterLink>
+            <FooterLink href="/securitycompliance">Security & Compliance</FooterLink>
+            <FooterLink href="/apidocumentation">API Documentation</FooterLink>
           </ul>
         </div>
 
@@ -68,9 +68,9 @@ const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <div>© 2025 BioAI Platform. All rights reserved.</div>
           <div className="flex gap-8">
-            <a href="/privacy" className="hover:text-cyan-400 transition-colors">Privacy Policy</a>
-            <a href="/terms" className="hover:text-cyan-400 transition-colors">Terms of Service</a>
-            <a href="/cookies" className="hover:text-cyan-400 transition-colors">Cookie Settings</a>
+            <a href="/privacypolicy" className="hover:text-cyan-400 transition-colors">Privacy Policy</a>
+            <a href="/termsofservice" className="hover:text-cyan-400 transition-colors">Terms of Service</a>
+            <a href="/cookiesettings" className="hover:text-cyan-400 transition-colors">Cookie Settings</a>
           </div>
         </div>
       </div>
