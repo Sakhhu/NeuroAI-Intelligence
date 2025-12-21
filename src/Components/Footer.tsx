@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-semibold mb-6">Company</h4>
           <ul className="space-y-3 text-sm">
-            <FooterLink href="#">About Us</FooterLink>
+            <FooterLink href="AboutUs">About Us</FooterLink>
             <FooterLink href="#">Careers</FooterLink>
             <FooterLink href="#">Blog</FooterLink>
             <FooterLink href="#">Partners</FooterLink>

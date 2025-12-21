@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, BrowserRouter } from 'react-router-dom';
 import Home from './Pages/Home';
 import Footer from './Components/Footer';
+import AboutUS from './Pages/AboutUs';
 
 const Login = () => (
   <div className="min-h-screen bg-[#030712] text-white flex items-center justify-center">
@@ -17,6 +18,7 @@ const App: React.FC = () => {
         <Route path="*" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/footer" element={<Footer />} />
+        <Route path="/AboutUs" element={<AboutUS />} />
       </Routes>
     </BrowserRouter>
   );
