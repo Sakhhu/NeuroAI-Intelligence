@@ -32,7 +32,7 @@ const Footer: React.FC = () => {
             <FooterLink href="/genomicanalysis">Genomic Analysis</FooterLink>
             <FooterLink href="/researchintelligence">Research Intelligence</FooterLink>
             <FooterLink href="/multimodalprocessing">Multi-modal Processing</FooterLink>
-            <FooterLink href="#">Security & Compliance</FooterLink>
+            <FooterLink href="/securitycompliance">Security & Compliance</FooterLink>
             <FooterLink href="#">API Documentation</FooterLink>
           </ul>
         </div>

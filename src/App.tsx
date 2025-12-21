@@ -12,11 +12,10 @@ import Blog from './Pages/Blog';
 import Partners from './Pages/Partners';
 import GenomicAnalysis from './Pages/GenomicAnalysis';
 import ResearchIntelligence from './Pages/ResearchIntelligence';
-<<<<<<< HEAD
 import TermsOfService from './Pages/TermsOfService';
-=======
 import MultiModalProcessing from './Pages/MultiModalProcessing';
->>>>>>> b2b96c1705ba299583f2103b2400d94c1842ebf9
+import SecurityCompliance from './Pages/SecurityCompliance';
+
 
 
 
@@ -37,11 +36,9 @@ const App: React.FC = () => {
         <Route path="/partners" element={<Partners />} />
         <Route path="/genomicanalysis" element={<GenomicAnalysis />} />
         <Route path="/researchintelligence" element={<ResearchIntelligence />} />
-<<<<<<< HEAD
         <Route path="/termsofservice" element={<TermsOfService />} />
-=======
         <Route path="/multimodalprocessing" element={<MultiModalProcessing />} />
->>>>>>> b2b96c1705ba299583f2103b2400d94c1842ebf9
+        <Route path="/securitycompliance" element={<SecurityCompliance />} />
       </Routes>
     </BrowserRouter>
   );
