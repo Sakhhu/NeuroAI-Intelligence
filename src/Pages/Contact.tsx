@@ -115,8 +115,8 @@ const Contact: React.FC = () => {
               <ContactCard 
                 icon={<Mail className="text-cyan-400" size={24} />}
                 title="Email Support"
-                value="support@bioai.platform"
-                subtext="Response time: < 2 hours"
+                value="support@bio.ai"
+                subtext="Response time: 20 minutes"
               />
               <ContactCard 
                 icon={<Phone className="text-purple-400" size={24} />}
@@ -127,8 +127,8 @@ const Contact: React.FC = () => {
               <ContactCard 
                 icon={<MapPin className="text-green-400" size={24} />}
                 title="Global HQ"
-                value="42 Science Park, Cambridge, MA"
-                subtext="02142, United States"
+                value="Vadodara, Gujrat"
+                subtext="INDIA"
               />
 
               {/* Social Links */}
