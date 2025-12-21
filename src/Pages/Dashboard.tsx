@@ -10,7 +10,8 @@ import {
   Plus,
   User,
   Bell,
-  Menu
+  Menu,
+  Layers,
 } from 'lucide-react';
 
 const Dashboard: React.FC = () => {
