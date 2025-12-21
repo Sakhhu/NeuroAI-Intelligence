@@ -18,6 +18,8 @@ import SecurityCompliance from './Pages/SecurityCompliance';
 import ApiDocumentation from './Pages/ApiDocumentation';
 import CookieSettings from './Pages/CookiesSetting';
 import Features from './Pages/Features';
+import Research from './Pages/Research';
+import Platform from './Pages/Platform';
 
 const App: React.FC = () => {
   return (
@@ -42,6 +44,8 @@ const App: React.FC = () => {
         <Route path="/apidocumentation" element={<ApiDocumentation />} />
         <Route path="/cookiesettings" element={<CookieSettings />} />
         <Route path="/features" element={<Features />} />
+        <Route path="/research" element={<Research />} />
+        <Route path="/platform" element={<Platform />} />
       </Routes>
     </BrowserRouter>
   );
