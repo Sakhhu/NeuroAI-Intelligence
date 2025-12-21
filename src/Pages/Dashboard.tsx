@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import for navigation
+import { useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Settings, 
@@ -16,7 +16,13 @@ import {
   Lock,
   Database,
   Terminal,
-  Shield
+  Shield,
+  Eye,
+  Key,
+  RefreshCw,
+  Download,
+  Trash2,
+  HardDrive
 } from 'lucide-react';
 
 // --- User Data Configuration ---
@@ -25,17 +31,15 @@ const USER_DATA = {
   fullName: "Prabhav Srivastava",
   email: "Prabhav@bio.ai",
   role: "Research Scientist",
-  institution: "BioAI "
+  institution: "BioAI Institute"
 };
 
 const Dashboard: React.FC = () => {
-  const navigate = useNavigate(); // Hook for navigation
+  const navigate = useNavigate();
   const [activeView, setActiveView] = useState<'dashboard' | 'settings'>('dashboard');
 
   const handleLogout = () => {
-    // You can add clearAuthToken() logic here if needed
-    console.log("Logging out...");
-    navigate('/login'); // Redirect to Login page
+    navigate('/login');
   };
 
   return (
@@ -67,7 +71,6 @@ const Dashboard: React.FC = () => {
               active={activeView === 'settings'} 
               onClick={() => setActiveView('settings')}
             />
-            {/* Logout Button with functionality */}
             <NavItem 
               icon={<LogOut size={18} />} 
               label="Logout" 
@@ -123,12 +126,11 @@ const Dashboard: React.FC = () => {
   );
 };
 
-// --- VIEWS ---
+// --- SUB-COMPONENTS ---
 
 const DashboardView = () => (
   <>
     <div>
-      {/* Dynamic First Name Welcome */}
       <h1 className="text-3xl font-bold text-white mb-1">Welcome back, {USER_DATA.firstName}</h1>
       <p className="text-slate-500">Here's what's happening with your research today.</p>
     </div>
@@ -190,95 +192,215 @@ const DashboardView = () => (
   </>
 );
 
-const SettingsView = () => (
-  <div className="max-w-5xl">
-    <div className="mb-8">
-      <h1 className="text-3xl font-bold text-white mb-2">Settings</h1>
-      <p className="text-slate-500">Manage your account, privacy, and platform preferences</p>
-    </div>
+// --- SETTINGS VIEW WITH FUNCTIONAL TABS ---
+const SettingsView = () => {
+  // Local state for Settings Tab navigation
+  const [settingsTab, setSettingsTab] = useState<'profile' | 'privacy' | 'data' | 'api'>('profile');
 
-    <div className="flex gap-4 mb-8">
-      <SettingsTab icon={<User size={16} />} label="Profile" active />
-      <SettingsTab icon={<Lock size={16} />} label="Privacy" />
-      <SettingsTab icon={<Database size={16} />} label="Data" />
-      <SettingsTab icon={<Terminal size={16} />} label="API" />
-    </div>
-
-    <div className="space-y-6">
-      
-      {/* Profile Information Card */}
-      <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
-        <h2 className="text-lg font-bold text-white mb-6">Profile Information</h2>
-        
-        <div className="flex flex-col md:flex-row gap-8">
-          <div className="flex flex-col gap-4 w-full md:w-auto">
-            <div className="w-24 h-24 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-900/20">
-               <User size={40} className="text-white" />
-            </div>
-            <button className="px-4 py-2 bg-[#02040a] border border-slate-700 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:border-slate-600 transition-colors w-full">
-              Change Avatar
-            </button>
-          </div>
-
-          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <label className="text-xs text-slate-500 font-medium">Full Name</label>
-              <input type="text" defaultValue={USER_DATA.fullName} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" />
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs text-slate-500 font-medium">Email Address</label>
-              <input type="email" defaultValue={USER_DATA.email} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" />
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs text-slate-500 font-medium">Institution</label>
-              <input type="text" defaultValue={USER_DATA.institution} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" />
-            </div>
-            <div className="space-y-2">
-              <label className="text-xs text-slate-500 font-medium">Role</label>
-              <input type="text" defaultValue={USER_DATA.role} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" />
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-8 pt-6 border-t border-slate-800 flex justify-end">
-          <button className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-2.5 px-6 rounded-lg transition-colors text-sm">
-            Save Changes
-          </button>
-        </div>
+  return (
+    <div className="max-w-5xl">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-white mb-2">Settings</h1>
+        <p className="text-slate-500">Manage your account, privacy, and platform preferences</p>
       </div>
 
-      {/* Notifications Card */}
-      <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
-         <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-           <Bell size={18} className="text-cyan-400" /> Notifications
-         </h2>
-         <div className="space-y-1">
-            <ToggleRow 
-              label="Analysis Complete" 
-              desc="Notify when genomic analysis finishes" 
-              active={true} 
-            />
-            <ToggleRow 
-              label="New Relevant Papers" 
-              desc="Alert when matching papers are published" 
-              active={true} 
-            />
-            <ToggleRow 
-              label="AI Insights" 
-              desc="Notifications for AI-generated discoveries" 
-              active={true} 
-            />
-            <ToggleRow 
-              label="Platform Updates" 
-              desc="New features and improvements" 
-              active={false} 
-            />
+      {/* Navigation Tabs */}
+      <div className="flex gap-4 mb-8 border-b border-slate-800/50 pb-1">
+        <SettingsTab 
+          icon={<User size={16} />} 
+          label="Profile" 
+          active={settingsTab === 'profile'} 
+          onClick={() => setSettingsTab('profile')} 
+        />
+        <SettingsTab 
+          icon={<Lock size={16} />} 
+          label="Privacy" 
+          active={settingsTab === 'privacy'} 
+          onClick={() => setSettingsTab('privacy')} 
+        />
+        <SettingsTab 
+          icon={<Database size={16} />} 
+          label="Data" 
+          active={settingsTab === 'data'} 
+          onClick={() => setSettingsTab('data')} 
+        />
+        <SettingsTab 
+          icon={<Terminal size={16} />} 
+          label="API" 
+          active={settingsTab === 'api'} 
+          onClick={() => setSettingsTab('api')} 
+        />
+      </div>
+
+      {/* --- PROFILE CONTENT --- */}
+      {settingsTab === 'profile' && (
+        <div className="space-y-6">
+          <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+            <h2 className="text-lg font-bold text-white mb-6">Profile Information</h2>
+            <div className="flex flex-col md:flex-row gap-8">
+              <div className="flex flex-col gap-4 w-full md:w-auto">
+                <div className="w-24 h-24 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-900/20">
+                   <User size={40} className="text-white" />
+                </div>
+                <button className="px-4 py-2 bg-[#02040a] border border-slate-700 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:border-slate-600 transition-colors w-full">
+                  Change Avatar
+                </button>
+              </div>
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <InputGroup label="Full Name" defaultValue={USER_DATA.fullName} />
+                <InputGroup label="Email Address" defaultValue={USER_DATA.email} type="email" />
+                <InputGroup label="Institution" defaultValue={USER_DATA.institution} />
+                <InputGroup label="Role" defaultValue={USER_DATA.role} />
+              </div>
+            </div>
+            <div className="mt-8 pt-6 border-t border-slate-800 flex justify-end">
+              <button className="bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-2.5 px-6 rounded-lg transition-colors text-sm">
+                Save Changes
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+             <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
+               <Bell size={18} className="text-cyan-400" /> Notifications
+             </h2>
+             <div className="space-y-1">
+                <ToggleRow label="Analysis Complete" desc="Notify when genomic analysis finishes" active={true} />
+                <ToggleRow label="New Relevant Papers" desc="Alert when matching papers are published" active={true} />
+                <ToggleRow label="AI Insights" desc="Notifications for AI-generated discoveries" active={true} />
+                <ToggleRow label="Platform Updates" desc="New features and improvements" active={false} />
+             </div>
+          </div>
+        </div>
+      )}
+
+      {/* --- PRIVACY CONTENT --- */}
+      {settingsTab === 'privacy' && (
+        <div className="space-y-6">
+          <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+            <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
+               <Shield size={18} className="text-green-400" /> Privacy & Security
+            </h2>
+            <div className="space-y-1">
+               <ToggleRow label="Profile Visibility" desc="Allow other researchers to find your profile" active={true} />
+               <ToggleRow label="Two-Factor Authentication" desc="Require email code when logging in" active={false} />
+               <ToggleRow label="Data Sharing" desc="Share anonymized data with research partners" active={false} />
+            </div>
+          </div>
+          
+          <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+             <h2 className="text-lg font-bold text-white mb-6">Password</h2>
+             <div className="space-y-4 max-w-md">
+                <InputGroup label="Current Password" type="password" placeholder="••••••••" />
+                <InputGroup label="New Password" type="password" placeholder="••••••••" />
+                <button className="bg-slate-800 hover:bg-slate-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm border border-slate-700">
+                  Update Password
+                </button>
+             </div>
+          </div>
+        </div>
+      )}
+
+      {/* --- DATA CONTENT --- */}
+      {settingsTab === 'data' && (
+        <div className="space-y-6">
+           <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+             <div className="flex justify-between items-start mb-6">
+                <div>
+                  <h2 className="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                    <HardDrive size={18} className="text-blue-400" /> Storage Usage
+                  </h2>
+                  <p className="text-sm text-slate-500">You have used 45% of your allocated storage.</p>
+                </div>
+                <div className="text-2xl font-bold text-white">450GB <span className="text-sm text-slate-500 font-normal">/ 1TB</span></div>
+             </div>
+             
+             <div className="w-full bg-slate-800 rounded-full h-2 mb-6">
+               <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full" style={{ width: '45%' }}></div>
+             </div>
+
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-[#02040a] p-4 rounded-lg border border-slate-800">
+                   <div className="text-slate-500 text-xs mb-1">Genomic Data</div>
+                   <div className="text-white font-bold">320 GB</div>
+                </div>
+                <div className="bg-[#02040a] p-4 rounded-lg border border-slate-800">
+                   <div className="text-slate-500 text-xs mb-1">Model Checkpoints</div>
+                   <div className="text-white font-bold">110 GB</div>
+                </div>
+                <div className="bg-[#02040a] p-4 rounded-lg border border-slate-800">
+                   <div className="text-slate-500 text-xs mb-1">Documents</div>
+                   <div className="text-white font-bold">20 GB</div>
+                </div>
+             </div>
+           </div>
+
+           <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+              <h2 className="text-lg font-bold text-white mb-6">Data Management</h2>
+              <div className="flex flex-col gap-4">
+                 <div className="flex items-center justify-between p-4 bg-[#02040a] border border-slate-800 rounded-lg">
+                    <div className="flex items-center gap-3">
+                       <Download className="text-slate-400" size={20} />
+                       <div>
+                          <div className="text-sm text-white font-medium">Export Data</div>
+                          <div className="text-xs text-slate-500">Download all your research data as a ZIP archive</div>
+                       </div>
+                    </div>
+                    <button className="text-cyan-400 hover:text-cyan-300 text-sm font-medium">Download</button>
+                 </div>
+                 
+                 <div className="flex items-center justify-between p-4 bg-red-900/10 border border-red-900/30 rounded-lg">
+                    <div className="flex items-center gap-3">
+                       <Trash2 className="text-red-400" size={20} />
+                       <div>
+                          <div className="text-sm text-red-200 font-medium">Delete Account</div>
+                          <div className="text-xs text-red-400/70">Permanently remove all data and access</div>
+                       </div>
+                    </div>
+                    <button className="text-red-400 hover:text-red-300 text-sm font-medium">Delete</button>
+                 </div>
+              </div>
+           </div>
+        </div>
+      )}
+
+      {/* --- API CONTENT --- */}
+      {settingsTab === 'api' && (
+         <div className="bg-[#0B1221] border border-slate-800 rounded-xl p-8">
+            <h2 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+               <Terminal size={18} className="text-yellow-400" /> API Configuration
+            </h2>
+            <p className="text-slate-500 text-sm mb-6">Manage API keys for programmatic access to the BioAI Platform.</p>
+
+            <div className="space-y-4">
+               <div>
+                  <label className="text-xs text-slate-500 font-medium mb-2 block">Active API Key</label>
+                  <div className="flex gap-2">
+                     <div className="flex-1 bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-slate-400 font-mono flex items-center justify-between">
+                        <span>bio_live_sk_8293...9283</span>
+                        <Eye size={16} className="cursor-pointer hover:text-white" />
+                     </div>
+                     <button className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-4 rounded-lg flex items-center gap-2 text-sm transition-colors">
+                        <RefreshCw size={14} /> Regenerate
+                     </button>
+                  </div>
+               </div>
+
+               <div className="p-4 bg-yellow-900/10 border border-yellow-900/30 rounded-lg flex gap-3 items-start mt-4">
+                  <Key className="text-yellow-500 mt-0.5" size={16} />
+                  <div>
+                     <div className="text-sm text-yellow-200 font-medium">Security Note</div>
+                     <div className="text-xs text-yellow-500/80 mt-1">
+                        Do not share your API key. If you suspect it has been compromised, regenerate it immediately.
+                     </div>
+                  </div>
+               </div>
+            </div>
          </div>
-      </div>
-
+      )}
     </div>
-  </div>
-);
+  );
+};
 
 // --- HELPER COMPONENTS ---
 
@@ -291,10 +413,25 @@ const NavItem = ({ icon, label, active = false, onClick }: any) => (
   </button>
 );
 
-const SettingsTab = ({ icon, label, active }: any) => (
-  <button className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${active ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}>
+const SettingsTab = ({ icon, label, active, onClick }: any) => (
+  <button 
+    onClick={onClick}
+    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${active ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
+  >
     {icon} {label}
   </button>
+);
+
+const InputGroup = ({ label, defaultValue, type = "text", placeholder }: any) => (
+  <div className="space-y-2">
+    <label className="text-xs text-slate-500 font-medium">{label}</label>
+    <input 
+      type={type} 
+      defaultValue={defaultValue} 
+      placeholder={placeholder}
+      className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" 
+    />
+  </div>
 );
 
 const ToggleRow = ({ label, desc, active }: any) => (
