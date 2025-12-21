@@ -12,6 +12,7 @@ import Blog from './Pages/Blog';
 import Partners from './Pages/Partners';
 import GenomicAnalysis from './Pages/GenomicAnalysis';
 import ResearchIntelligence from './Pages/ResearchIntelligence';
+import TermsOfService from './Pages/TermsOfService';
 
 
 
@@ -32,6 +33,7 @@ const App: React.FC = () => {
         <Route path="/partners" element={<Partners />} />
         <Route path="/genomicanalysis" element={<GenomicAnalysis />} />
         <Route path="/researchintelligence" element={<ResearchIntelligence />} />
+        <Route path="/termsofservice" element={<TermsOfService />} />
       </Routes>
     </BrowserRouter>
   );
