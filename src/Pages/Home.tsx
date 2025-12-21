@@ -15,6 +15,7 @@ import {
 import { motion } from 'framer-motion';
 import Footer from '../Components/Footer';
 import Navbar from '../Components/Navbar';
+import { Link, useNavigate } from 'react-router-dom';
 
 // --- Animation Variants ---
 const fadeInUp = {
@@ -32,10 +33,8 @@ const staggerContainer = {
   }
 };
 
-// --- UPDATED: Optimized Background Component ---
+
 const Background = () => {
-  // Config for floating background icons
-  // OPTIMIZATION: Reduced 'delay' significantly so they appear immediately
   const floatingIcons = [
     { Icon: Dna, delay: 0, x: '10%', y: '20%' },
     { Icon: Code2, delay: 0.5, x: '85%', y: '15%' },
@@ -79,12 +78,12 @@ const Background = () => {
           duration: 25, 
           repeat: Infinity, 
           ease: "easeInOut",
-          opacity: { duration: 1 } // REDUCED LOAD TIME STICK TO THEME ALL DEVELOPERS
+          opacity: { duration: 1 }
         }}
         className="absolute bottom-[-10%] right-[10%] w-[50vw] h-[50vw] bg-cyan-500/10 rounded-full blur-[150px] will-change-transform" 
       />
 
-      {/* 3. Floating Icons - Fast Entry, Slow Float */}
+      {/* Floating Icons */}
       {floatingIcons.map(({ Icon, delay, x, y }, i) => (
         <motion.div
           key={i}
@@ -111,6 +110,8 @@ const Background = () => {
 };
 
 const Home: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen text-slate-300 font-sans selection:bg-cyan-500 selection:text-white overflow-x-hidden flex flex-col">
       <Background />
@@ -145,7 +146,10 @@ const Home: React.FC = () => {
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
-              <button className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-8 py-4 rounded-lg font-medium transition-all flex items-center gap-2 group relative overflow-hidden">
+              <button 
+                onClick={() => navigate('/researchintelligence')}
+                className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-8 py-4 rounded-lg font-medium transition-all flex items-center gap-2 group relative overflow-hidden"
+              >
                 <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent -translate-x-full group-hover:animate-shimmer" />
                 Access Platform
                 <ChevronRight className="w-4 h-4 text-cyan-400 group-hover:translate-x-1 transition-transform" />
@@ -314,7 +318,7 @@ const Home: React.FC = () => {
   );
 };
 
-// --- Helper Components --- DON'T REWRITE
+// --- Helper Components ---
 
 const StatItem = ({ value, label, delay }: { value: string, label: string, delay: number }) => (
   <motion.div 

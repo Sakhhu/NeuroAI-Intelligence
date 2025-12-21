@@ -89,7 +89,7 @@ const Navbar: React.FC = () => {
           </button>
           
           <button 
-            onClick={() => navigate('/contact')}
+            onClick={() => navigate('/getstarted')}
             className="group relative overflow-hidden bg-white text-black text-sm font-bold px-6 py-2.5 rounded-full transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]"
           >
             <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-cyan-300/30 to-transparent -translate-x-full group-hover:animate-shimmer" />

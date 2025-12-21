@@ -20,6 +20,7 @@ import CookieSettings from './Pages/CookiesSetting';
 import Features from './Pages/Features';
 import Research from './Pages/Research';
 import Platform from './Pages/Platform';
+import GetStarted from './Pages/GetStarted';
 
 const App: React.FC = () => {
   return (
@@ -46,6 +47,7 @@ const App: React.FC = () => {
         <Route path="/features" element={<Features />} />
         <Route path="/research" element={<Research />} />
         <Route path="/platform" element={<Platform />} />
+        <Route path="/getstarted" element={<GetStarted />} />
       </Routes>
     </BrowserRouter>
   );
