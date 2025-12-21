@@ -15,6 +15,7 @@ import ResearchIntelligence from './Pages/ResearchIntelligence';
 import TermsOfService from './Pages/TermsOfService';
 import MultiModalProcessing from './Pages/MultiModalProcessing';
 import SecurityCompliance from './Pages/SecurityCompliance';
+import CookieSettings from './Pages/CookiesSetting';
 
 
 
@@ -39,6 +40,7 @@ const App: React.FC = () => {
         <Route path="/termsofservice" element={<TermsOfService />} />
         <Route path="/multimodalprocessing" element={<MultiModalProcessing />} />
         <Route path="/securitycompliance" element={<SecurityCompliance />} />
+        <Route path="/cookiesettings" element={<CookieSettings />} />
       </Routes>
     </BrowserRouter>
   );
