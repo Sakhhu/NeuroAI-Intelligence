@@ -29,8 +29,8 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-semibold mb-6">Platform</h4>
           <ul className="space-y-3 text-sm">
-            <FooterLink href="#">Genomic Analysis</FooterLink>
-            <FooterLink href="#">Research Intelligence</FooterLink>
+            <FooterLink href="/genomicanalysis">Genomic Analysis</FooterLink>
+            <FooterLink href="/researchintelligence">Research Intelligence</FooterLink>
             <FooterLink href="#">Multi-modal Processing</FooterLink>
             <FooterLink href="#">Security & Compliance</FooterLink>
             <FooterLink href="#">API Documentation</FooterLink>

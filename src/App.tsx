@@ -9,6 +9,8 @@ import Contact from './Pages/Contact';
 import Careers from './Pages/Careers';
 import Blog from './Pages/Blog';
 import Partners from './Pages/Partners';
+import GenomicAnalysis from './Pages/GenomicAnalysis';
+import ResearchIntelligence from './Pages/ResearchIntelligence';
 
 
 
@@ -26,6 +28,8 @@ const App: React.FC = () => {
         <Route path="/careers" element={<Careers />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/partners" element={<Partners />} />
+        <Route path="/genomicanalysis" element={<GenomicAnalysis />} />
+        <Route path="/researchintelligence" element={<ResearchIntelligence />} />
       </Routes>
     </BrowserRouter>
   );
