@@ -4,6 +4,7 @@ import Home from './Pages/Home';
 import Footer from './Components/Footer';
 import Dashboard from './Pages/Dashboard';
 import Login from './Pages/Login';
+import Contact from './Pages/Contact';
 
 
 const App: React.FC = () => {
@@ -15,6 +16,7 @@ const App: React.FC = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/footer" element={<Footer />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/contact" element={<Contact />} />
 
       </Routes>
     </BrowserRouter>
