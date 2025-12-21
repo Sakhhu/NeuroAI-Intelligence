@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import for navigation
 import { 
   LayoutDashboard, 
   Settings, 
@@ -12,15 +13,30 @@ import {
   Bell,
   Layers,
   Save,
-  Shield,
+  Lock,
   Database,
   Terminal,
-  Lock
+  Shield
 } from 'lucide-react';
 
+// --- User Data Configuration ---
+const USER_DATA = {
+  firstName: "Prabhav",
+  fullName: "Prabhav Srivastava",
+  email: "Prabhav@bio.ai",
+  role: "Research Scientist",
+  institution: "BioAI "
+};
+
 const Dashboard: React.FC = () => {
-  // 1. State to manage which view is currently active
+  const navigate = useNavigate(); // Hook for navigation
   const [activeView, setActiveView] = useState<'dashboard' | 'settings'>('dashboard');
+
+  const handleLogout = () => {
+    // You can add clearAuthToken() logic here if needed
+    console.log("Logging out...");
+    navigate('/login'); // Redirect to Login page
+  };
 
   return (
     <div className="min-h-screen bg-[#02040a] text-slate-300 flex font-sans">
@@ -51,7 +67,12 @@ const Dashboard: React.FC = () => {
               active={activeView === 'settings'} 
               onClick={() => setActiveView('settings')}
             />
-            <NavItem icon={<LogOut size={18} />} label="Logout" />
+            {/* Logout Button with functionality */}
+            <NavItem 
+              icon={<LogOut size={18} />} 
+              label="Logout" 
+              onClick={handleLogout} 
+            />
           </nav>
 
           <div className="mt-8">
@@ -83,8 +104,8 @@ const Dashboard: React.FC = () => {
               <Bell className="w-5 h-5 text-slate-400 hover:text-white cursor-pointer" />
               <div className="flex items-center gap-3 pl-4 border-l border-slate-800">
                 <div className="text-right hidden sm:block">
-                  <div className="text-sm text-white font-medium">Prabhav</div>
-                  <div className="text-xs text-slate-500">Prabhav@bio.ai</div>
+                  <div className="text-sm text-white font-medium">{USER_DATA.fullName}</div>
+                  <div className="text-xs text-slate-500">{USER_DATA.email}</div>
                 </div>
                 <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
                   <User size={16} />
@@ -93,7 +114,7 @@ const Dashboard: React.FC = () => {
           </div>
         </header>
 
-        {/* 2. Conditional Rendering for Content */}
+        {/* Content Area */}
         <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-8">
           {activeView === 'dashboard' ? <DashboardView /> : <SettingsView />}
         </div>
@@ -107,7 +128,8 @@ const Dashboard: React.FC = () => {
 const DashboardView = () => (
   <>
     <div>
-      <h1 className="text-3xl font-bold text-white mb-1">Welcome back, Prabhav</h1>
+      {/* Dynamic First Name Welcome */}
+      <h1 className="text-3xl font-bold text-white mb-1">Welcome back, {USER_DATA.firstName}</h1>
       <p className="text-slate-500">Here's what's happening with your research today.</p>
     </div>
 
@@ -175,7 +197,6 @@ const SettingsView = () => (
       <p className="text-slate-500">Manage your account, privacy, and platform preferences</p>
     </div>
 
-    {/* Tabs matching the image */}
     <div className="flex gap-4 mb-8">
       <SettingsTab icon={<User size={16} />} label="Profile" active />
       <SettingsTab icon={<Lock size={16} />} label="Privacy" />
@@ -190,7 +211,6 @@ const SettingsView = () => (
         <h2 className="text-lg font-bold text-white mb-6">Profile Information</h2>
         
         <div className="flex flex-col md:flex-row gap-8">
-          {/* Avatar Section */}
           <div className="flex flex-col gap-4 w-full md:w-auto">
             <div className="w-24 h-24 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-900/20">
                <User size={40} className="text-white" />
@@ -200,23 +220,22 @@ const SettingsView = () => (
             </button>
           </div>
 
-          {/* Form Inputs */}
           <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label className="text-xs text-slate-500 font-medium">Full Name</label>
-              <input type="text" defaultValue="abhilashnextgenai" className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" />
+              <input type="text" defaultValue={USER_DATA.fullName} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" />
             </div>
             <div className="space-y-2">
               <label className="text-xs text-slate-500 font-medium">Email Address</label>
-              <input type="email" defaultValue="abhilashnextgenai@gmail.com" className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" />
+              <input type="email" defaultValue={USER_DATA.email} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" />
             </div>
             <div className="space-y-2">
               <label className="text-xs text-slate-500 font-medium">Institution</label>
-              <input type="text" placeholder="Enter your institution" className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" />
+              <input type="text" defaultValue={USER_DATA.institution} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" />
             </div>
             <div className="space-y-2">
               <label className="text-xs text-slate-500 font-medium">Role</label>
-              <input type="text" placeholder="e.g., Research Scientist" className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" />
+              <input type="text" defaultValue={USER_DATA.role} className="w-full bg-[#02040a] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-600" />
             </div>
           </div>
         </div>
@@ -284,7 +303,6 @@ const ToggleRow = ({ label, desc, active }: any) => (
          <div className="text-white text-sm font-medium mb-1">{label}</div>
          <div className="text-xs text-slate-500">{desc}</div>
       </div>
-      {/* Custom Toggle Switch */}
       <div className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors duration-300 ${active ? 'bg-cyan-500' : 'bg-slate-700'}`}>
          <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all duration-300 ${active ? 'left-6' : 'left-1'}`} />
       </div>
