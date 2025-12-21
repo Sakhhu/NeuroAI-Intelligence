@@ -17,9 +17,7 @@ import MultiModalProcessing from './Pages/MultiModalProcessing';
 import SecurityCompliance from './Pages/SecurityCompliance';
 import ApiDocumentation from './Pages/ApiDocumentation';
 import CookieSettings from './Pages/CookiesSetting';
-
-
-
+import Features from './Pages/Features';
 
 const App: React.FC = () => {
   return (
@@ -43,6 +41,7 @@ const App: React.FC = () => {
         <Route path="/securitycompliance" element={<SecurityCompliance />} />
         <Route path="/apidocumentation" element={<ApiDocumentation />} />
         <Route path="/cookiesettings" element={<CookieSettings />} />
+        <Route path="/features" element={<Features />} />
       </Routes>
     </BrowserRouter>
   );

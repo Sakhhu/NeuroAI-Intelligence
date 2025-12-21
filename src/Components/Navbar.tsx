@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-          <a href="#" className="hover:text-cyan-400 transition-colors">Features</a>
+          <a href="/features" className="hover:text-cyan-400 transition-colors">Features</a>
           <a href="#" className="hover:text-cyan-400 transition-colors">Platform</a>
           <a href="#" className="hover:text-cyan-400 transition-colors">Research</a>
           <a href="/contact" className="hover:text-cyan-400 transition-colors">Contact</a>
