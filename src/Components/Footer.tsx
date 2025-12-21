@@ -43,9 +43,9 @@ const Footer: React.FC = () => {
           <ul className="space-y-3 text-sm">
             <FooterLink href="AboutUs">About Us</FooterLink>
             <FooterLink href="Careers">Careers</FooterLink>
-            <FooterLink href="#">Blog</FooterLink>
-            <FooterLink href="#">Partners</FooterLink>
-            <FooterLink href="#">Contact</FooterLink>
+            <FooterLink href="Blog">Blog</FooterLink>
+            <FooterLink href="Partners">Partners</FooterLink>
+            <FooterLink href="Contact">Contact</FooterLink>
           </ul>
         </div>
 
