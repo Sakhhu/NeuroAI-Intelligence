@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 
+
 const Navbar: React.FC = () => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -23,12 +24,12 @@ const Navbar: React.FC = () => {
           <a href="#" className="hover:text-cyan-400 transition-colors">Features</a>
           <a href="#" className="hover:text-cyan-400 transition-colors">Platform</a>
           <a href="#" className="hover:text-cyan-400 transition-colors">Research</a>
-          <a href="#" className="hover:text-cyan-400 transition-colors">Contact</a>
+          <a href="/contact" className="hover:text-cyan-400 transition-colors">Contact</a>
         </div>
 
         <div className="hidden md:flex items-center gap-4">
           <button 
-            onClick={() => navigate('/login')}
+            onClick={() => navigate('./login')}
             className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
           >
             Login
