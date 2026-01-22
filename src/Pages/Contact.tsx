@@ -127,7 +127,7 @@ const Contact: React.FC = () => {
               <ContactCard 
                 icon={<MapPin className="text-green-400" size={24} />}
                 title="Global HQ"
-                value="Vadodara, Gujrat"
+                value="Vadodara, Gujarat"
                 subtext="INDIA"
               />
 

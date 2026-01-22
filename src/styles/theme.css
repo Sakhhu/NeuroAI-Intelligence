@@ -1,0 +1,32 @@
+:root {
+  /* Modern Gradient Theme */
+  --primary: #6366F1;
+  --primary-dark: #4F46E5;
+  --accent: #F59E0B;
+  --accent-light: #FCD34D;
+  --secondary: #10B981;
+  --secondary-light: #34D399;
+  
+  /* Background Colors */
+  --bg: #0F0F23;
+  --bg-soft: #1A1B3A;
+  --bg-card: #1E1E3F;
+  --bg-hover: #2A2B4D;
+  
+  /* Text Colors */
+  --text: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  
+  /* Border & Effects */
+  --border: rgba(255,255,255,0.1);
+  --border-accent: rgba(99, 102, 241, 0.3);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --glow: rgba(99, 102, 241, 0.5);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  --gradient-secondary: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+  --gradient-bg: linear-gradient(135deg, #0F0F23 0%, #1A1B3A 50%, #0F0F23 100%);
+}

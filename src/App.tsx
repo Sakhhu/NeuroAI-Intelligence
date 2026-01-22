@@ -1,9 +1,20 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, BrowserRouter } from 'react-router-dom';
-import Home from './Pages/Home';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation
+} from 'react-router-dom';
+
+import Navbar from './Components/Navbar';
 import Footer from './Components/Footer';
+import ScrollToTop from './Components/ScrollToTop';
+import DynamicBackground from './Components/DynamicBackground';
+
+import Home from './Pages/Home';
 import Dashboard from './Pages/Dashboard';
 import Login from './Pages/Login';
+import SignIn from './Pages/SignIn';
 import Contact from './Pages/Contact';
 import Careers from './Pages/Careers';
 import PrivacyPolicy from './Pages/PrivacyPolicy';
@@ -21,56 +32,55 @@ import About from './Pages/AboutUs';
 import Research from './Pages/Research';
 import Platform from './Pages/Platform';
 import GetStarted from './Pages/GetStarted';
-import ScrollToTop from './Components/ScrollToTop';
-import Navbar from './Components/Navbar';
-
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
-  const showNavFooter = [
-    '/', '/contact', '/careers', '/blog', '/partners', 
-    '/genomic-analysis', '/research-intelligence',
-    '/multi-modal-processing', '/api-docs',
-    '/features', '/platform', '/research',
-    '/get-started'
-  ].includes(location.pathname);
-  
+
+  const showNavFooter = !['/login', '/signin', '/dashboard'].includes(
+    location.pathname
+  );
+
   return (
-    <div className="flex flex-col min-h-screen">
-      {showNavFooter && <Navbar />} 
-      {children}
-      {showNavFooter && <Footer />}
+    <div style={{ minHeight: '100vh' }} className="relative">
+      <DynamicBackground />
+      <div className="relative z-10">
+        {showNavFooter && <Navbar />}
+        {children}
+        {showNavFooter && <Footer />}
+      </div>
     </div>
   );
 };
-
 const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="*" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/footer" element={<Footer />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/privacypolicy" element={<PrivacyPolicy />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/partners" element={<Partners />} />
-        <Route path="/genomicanalysis" element={<GenomicAnalysis />} />
-        <Route path="/researchintelligence" element={<ResearchIntelligence />} />
-        <Route path="/termsofservice" element={<TermsOfService />} />
-        <Route path="/multimodalprocessing" element={<MultiModalProcessing />} />
-        <Route path="/securitycompliance" element={<SecurityCompliance />} />
-        <Route path="/apidocumentation" element={<ApiDocumentation />} />
-        <Route path="/cookiesettings" element={<CookieSettings />} />
-        <Route path="/features" element={<Features />} />
-        <Route path="/research" element={<Research />} />
-        <Route path="/platform" element={<Platform />} />
-        <Route path="/getstarted" element={<GetStarted />} />
-        <Route path="ScrollToTop" element={<ScrollToTop />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
+      <ScrollToTop />
+
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/partners" element={<Partners />} />
+          <Route path="/genomic-analysis" element={<GenomicAnalysis />} />
+          <Route path="/research-intelligence" element={<ResearchIntelligence />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/multi-modal-processing" element={<MultiModalProcessing />} />
+          <Route path="/security-compliance" element={<SecurityCompliance />} />
+          <Route path="/api-documentation" element={<ApiDocumentation />} />
+          <Route path="/cookie-settings" element={<CookieSettings />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/research" element={<Research />} />
+          <Route path="/platform" element={<Platform />} />
+          <Route path="/get-started" element={<GetStarted />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </Layout>
     </BrowserRouter>
   );
 };

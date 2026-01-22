@@ -1,75 +1,165 @@
-# React + TypeScript + Vite
+# NeuroAI Intelligence 🧠
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Advanced AI research platform for neural networks and machine learning, built with modern web technologies.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **🎨 Modern UI/UX**: Beautiful gradient-based design with smooth animations
+- **🔄 Dynamic Background**: Interactive vector animations and floating elements
+- **📱 Responsive Design**: Fully responsive across all devices
+- **🚀 Performance**: Optimized with React 19 and Vite
+- **🎭 Animations**: Rich micro-interactions using Framer Motion
+- **🔐 Authentication**: Secure login and registration system
+- **📊 Dashboard**: Advanced analytics and research tools
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Frontend**: React 19, TypeScript, Vite
+- **Styling**: Tailwind CSS, CSS Variables
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Routing**: React Router DOM
 
-Note: This will impact Vite dev & build performances.
+## 🚀 Getting Started
 
-## Expanding the ESLint configuration
+### Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js 18+ 
+- npm or yarn
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+```bash
+git clone https://github.com/your-username/neuroai-intelligence.git
+cd neuroai-intelligence
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+```bash
+npm install
 ```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+
+4. Open your browser and navigate to `http://localhost:5173`
+
+## 📦 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## 🎨 Design System
+
+### Color Palette
+- **Primary**: Indigo (#6366F1)
+- **Secondary**: Purple (#8B5CF6)
+- **Accent**: Amber (#F59E0B)
+- **Background**: Dark gradient (#0F0F23 → #1A1B3A)
+
+### Typography
+- **Font**: Inter, system-ui
+- **Headings**: Bold weight with gradient effects
+- **Body**: Regular weight with optimal readability
+
+### Animations
+- **Transitions**: Smooth 300ms ease-in-out
+- **Hover Effects**: Scale, glow, and slide animations
+- **Loading States**: Custom spinners and skeleton screens
+
+## 📁 Project Structure
+
+```
+src/
+├── Components/          # Reusable UI components
+│   ├── Navbar.tsx      # Navigation header
+│   ├── Footer.tsx      # Footer section
+│   └── DynamicBackground.tsx # Animated background
+├── Pages/              # Page components
+│   ├── Home.tsx        # Landing page
+│   ├── Login.tsx       # Authentication
+│   ├── SignIn.tsx      # Registration
+│   └── Dashboard.tsx  # Main dashboard
+├── styles/             # Global styles
+│   ├── theme.css       # Color variables
+│   └── animations.css  # Animation utilities
+└── assets/             # Static assets
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_API_URL=http://localhost:3000
+VITE_APP_NAME=NeuroAI Intelligence
+```
+
+### Tailwind CSS
+
+The project uses Tailwind CSS with custom configuration:
+
+- Extended color palette with CSS variables
+- Custom animations and utilities
+- Responsive breakpoints optimized for modern devices
+
+## 🚀 Deployment
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+The build artifacts will be stored in the `dist/` directory.
+
+### Deploy to Vercel
+
+1. Connect your repository to Vercel
+2. Set environment variables
+3. Deploy automatically on push to main branch
+
+### Deploy to Netlify
+
+1. Connect your repository to Netlify
+2. Set build command: `npm run build`
+3. Set publish directory: `dist`
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [React](https://reactjs.org/) - The UI library
+- [Vite](https://vitejs.dev/) - Build tool and dev server
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [Framer Motion](https://www.framer.com/motion/) - Animation library
+- [Lucide](https://lucide.dev/) - Beautiful icons
+
+## 📞 Contact
+
+- **Email**: contact@neuroai.com
+- **Website**: https://neuroai.com
+- **Twitter**: [@NeuroAI](https://twitter.com/neuroai)
+
+---
+
+<div align="center">
+  Made with ❤️ by the NeuroAI Team
+</div>
